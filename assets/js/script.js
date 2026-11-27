@@ -872,6 +872,11 @@ function renderModalStreakHistory(streakArray = [0, 0, 0]) {
 function deleteCard(card) {
     if (!card) return;
 
+    if (cards.length <= 4) {
+        alert("You must keep at least 4 flashcards in your library for the Recall Quiz.");
+        return;
+    }
+
     let cardId = card.id;
 
     if (confirm(`Are you sure you want to delete this "${card.korean}" flashcard?`)) {

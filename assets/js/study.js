@@ -59,8 +59,13 @@ document.addEventListener('DOMContentLoaded', () => {
  * Loads selected flashcards from LocalStorage using saved IDs
  */
 function loadStudySession() {
-    const allCards = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    const savedIds = JSON.parse(localStorage.getItem(SELECTED_IDS_KEY));
+    const allCards = JSON.parse(localStorage.getItem(STORAGE_KEY))|| [];
+    const savedIds = JSON.parse(localStorage.getItem(SELECTED_IDS_KEY))|| [];
+
+    if (allCards.length === 0 || savedIds.length === 0) {
+        window.location.href = 'index.html';
+        return;
+    }
 
     // Filter master cards using saved selected IDs
     studyCards = allCards.filter(card => savedIds.includes(String(card.id)));
