@@ -12,6 +12,7 @@
     --primary-color-base: #1B3764;  /* Nav, footer, dark sections, primary headings */
 
     /* 30% Secondary Colors (Blue Palette - Actions, Cards & Panels) */
+    --secondary-color-darker: #126DFF; /* Deep Memory Blue: Accessible button fills & text on white (4.51:1) */
     --secondary-color-dark: #438BFF;  /* Memory Blue: Primary action buttons (Study, Quiz, Save) */
     --secondary-color-base: #7BADFF;  /* Sky Blue: Secondary action buttons, filters, tags */
     --secondary-color-light: #DAE8FF; /* Study Blue: Flashcard surfaces, dashboard panels, cards */
@@ -74,6 +75,10 @@ h1{
     color: var(--secondary-color-light);
 }
 
+.text-deep-memory-blue{
+    color: var(--secondary-color-darker);
+}
+
 .text-empty{
     color: var(--empty);
 }
@@ -115,6 +120,12 @@ h1{
 .card-english,
 .card-phonetic {
     color: var(--primary-color-base) !important;
+}
+
+.flashcard{
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
 }
 
 
@@ -180,8 +191,8 @@ h1{
 
 /* Reusable Secondary Outline Action Button*/
 .btn-custom-secondary-outline {
-    color: var(--primary-color-base);
-    border: 1.5px solid var(--secondary-color-dark);
+    color: var(--secondary-color-darker);
+    border: 1.5px solid var(--secondary-color-darker);
     background-color: transparent;
     font-weight: 600;
     transition: all 0.2s ease-in-out;
@@ -190,13 +201,13 @@ h1{
 /* Hover State */
 .btn-custom-secondary-outline:hover {
     color: var(--neutral-color-white);
-    background-color: var(--primary-color-base);
-    border-color: var(--secondary-color-dark);
+    background-color: var(--secondary-color-darker);
+    border-color: var(--secondary-color-darker);
 }
 
 /* Clicked / Active Moment */
 .btn-custom-secondary-outline:active {
-    background-color: var(--primary-color-base) !important;
+    background-color: var(--secondary-color-darker) !important;
     color: var(--neutral-color-white) !important;
     transform: scale(0.97);
 }
@@ -287,6 +298,10 @@ h1{
 ;
 }
 
+
+.not-clickable{
+    pointer-events: none;
+}
 
 
 /* Navbar */
@@ -400,12 +415,11 @@ h1{
 
 
 /* Library Flashcards */
-.flashcard{
-    margin: 25px;
-    min-width: 300px;
-    display: flex;
-    flex-direction: column;
-    border-radius: 20px;
+
+
+#library-tab-content .flashcard {
+    max-width: 300px;
+    margin-inline: auto;
 }
 
 #cards-container .flashcard:hover {
@@ -653,6 +667,10 @@ h1{
 #example-container .card{
     color: var(--neutral-color-dark);
     border-radius: 20px;
+    border: 1.5px solid var(--secondary-color-light); /* or --secondary-color-base to match the flashcard above */
+    border-radius: 20px;
+    box-shadow: 0 6px 16px rgba(27, 55, 100, 0.12);
+    overflow: hidden;
 }
 
 .tutor-status-img {
@@ -695,42 +713,95 @@ h1{
     font-weight: bold;
     color: var(--neutral-color-white);
     border-radius: 50px;
-    padding: 15px 70px 15px 70px;
+    padding: 15px 45px 15px 45px;
     text-align: center;
 }
 
-#start-screen .list-group-item{
-    max-width: 400px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+.rating-tier-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--neutral-color-white);
+    border: 1px solid var(--secondary-color-base); /* #7BADFF */
+    border-radius: 0.75rem;
+    padding: 0.65rem 1rem;
 }
 
-#options-container{
- min-width: 300px;
+.rating-points-pill {
+    background-color: var(--secondary-color-light); /* #DAE8FF Study Blue */
+    color: var(--primary-color-base);              /* #1B3764 Deep Ocean */
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
 }
 
-#quiz-screen .flashcard{
-    aspect-ratio: 5/3;
-
-}
 
 #question-container .flashcard{
+    aspect-ratio: 5/3;
     max-width: 600px;
     min-width: 280px;
     font-size: xx-large;
 }
 
-#options-container .flashcard{
-    aspect-ratio: 4/2;
-    max-width: 280px;
-    min-width: 120px;
+#options-container {
+    max-width: 600px;
+}
+
+#options-container .flashcard {
+    height: 100%;
+    margin: 0;
+    aspect-ratio: auto;
+    min-width: 0;
+    min-height: 85px;
     background-color: var(--secondary-color-light);
-    font-size:x-large;
     font-weight: bold;
     color: var(--primary-color-base);
-   
 }
+
+#options-container .option-text {
+    font-size: clamp(0.85rem, 2.8vw, 1.35rem);
+}
+
+.correct-answer{
+    border: 2px solid var(--green);
+}
+
+.incorrect-answer{
+    border: 2px solid var(--red);
+}
+
+#options-container .flashcard:hover{
+     box-shadow: 0 6px 16px rgba(27, 55, 100, 0.12);
+     background-color: #CEF3FF;
+}
+
+.quiz-modal-button{
+    max-width: 240px;
+    width: 100%;
+}
+
+.badge-best-time {
+    background-color: var(--secondary-color-light); /* #DAE8FF Study Blue */
+    color: var(--primary-color-base);              /* #1B3764 Deep Ocean */
+    border: 1px solid var(--secondary-color-base); /* #7BADFF Sky Blue border */
+    font-weight: 600;
+}
+
+.badge-best-time i {
+    color: var(--accent-gold-base);                /* #FBBF24 Achievement Gold */
+}
+
+
+#resultModal .modal-content,
+#roundCompleteModal .modal-content {
+   
+    color: var(--primary-color-base);
+    border: 1.5px solid var(--secondary-color-light); /* Matches #error & #start-screen cards */
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(27, 55, 100, 0.16);
+}
+
 
 /* Error Page */
 
@@ -741,13 +812,7 @@ h1{
     box-shadow: 0 6px 16px rgba(27, 55, 100, 0.12);
 }
 
-#options-container .card-body{
-    width: 100%;
-}
 
-.option{
-    padding: 0px;
-}
 
 /* --- Footer Styling --- */
 #footer {
@@ -780,4 +845,37 @@ h1{
 .footer-social-link:hover {
     color: var(--selection-color-base);
     transform: translateY(-2px);
+}
+
+/* Extra small devices (575px and below) */
+@media screen and (max-width: 575.98px) {
+    .rating-tier-row {
+        gap: 0.45rem;
+        padding: 0.5rem 0.65rem;
+        font-size: 0.85rem;
+    }
+
+    .rating-points-pill {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+   /* #start-screen .card{
+        padding: 1rem;
+   } */
+}
+
+/* Medium devices ( 767px and below) */
+@media screen and (max-width: 767px) {
+    #library-tab-content .flashcard {
+        max-width: 320px;
+    }
+
+}
+/* Extra Large devices ( 1200px and up) */
+@media screen and (min-width: 1200px) {
+    #library-tab-content .flashcard {
+        max-width: 360px;
+    }
+
 }
