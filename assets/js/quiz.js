@@ -29,9 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const startBtn = document.getElementById("start-btn");
     startBtn.addEventListener("click", ()=>{
-        
         loadQuizSession();
-    })
+    });
 
     const options = document.querySelectorAll("#options-container .flashcard");
     for (let opt of options) {
@@ -41,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const continueBtn = document.getElementById("continue-btn");
     continueBtn.addEventListener("click",()=>{
         nextQuestion();
-    })
+    });
 
     const resultExitBtn = document.getElementById("result-exit");
     resultExitBtn.addEventListener("click",ExitQuiz);
@@ -140,12 +139,12 @@ function startTimer() {
 function updateQuizScreen(){
 
     isAnswered = false;
-    optionClickToggle() //untoggle
+    optionClickToggle(); //untoggle
 
     const optionCards = document.getElementsByClassName("option");
     for (let opt of optionCards) {
         opt.querySelector(".flashcard").classList.remove("correct-answer");
-        opt.querySelector(".flashcard").classList.remove("incorrect-answer")
+        opt.querySelector(".flashcard").classList.remove("incorrect-answer");
     }
 
     //Question Progress
@@ -208,14 +207,14 @@ function checkAnswer(e = null){
     const options = document.getElementsByClassName("option-text");
     for (let opt of options){
         if (opt.textContent == quizCards[currentIndex].english){
-            opt.closest(".flashcard").classList.add("correct-answer")
+            opt.closest(".flashcard").classList.add("correct-answer");
         } else if (!isCorrect && selectedOption){
             selectedOption.classList.add("incorrect-answer");
         }
     }
 
     const isNewBestTime = calculateResults(isCorrect);
-    showResults(isCorrect, isTimedOut, isNewBestTime)
+    showResults(isCorrect, isTimedOut, isNewBestTime);
 
 }
 
@@ -225,7 +224,7 @@ function calculateResults(isCorrect){
     let isNewBestTime = false;
     let score = 0;
     if(isCorrect){
-        if(totalSeconds <= 4){
+        if(totalSeconds < 4){
             score = 3;
         } else if (totalSeconds <= 7){
             score = 2;
@@ -250,7 +249,7 @@ function calculateResults(isCorrect){
     let overallPoints = 0;
     for(let attempt of streakArray){
         overallPoints += attempt;
-    };
+    }
 
     let newRating = 0;
     if (overallPoints >= 7) {
@@ -286,10 +285,8 @@ function showResults(isCorrect, isTimedOut, isNewBestTime){
         titleEl.textContent = "Time's Up!";
         titleEl.style.color = "var(--primary-color-base)";
     } else if (isCorrect) {
-        titleEl.textContent = totalSeconds <= 4 ? "Excellent!" : "Correct!";
-        titleEl.style.color = totalSeconds <= 4
-            ? "var(--accent-purple-base)"
-            : "var(--primary-color-base)";
+        titleEl.textContent = totalSeconds < 4 ? "Excellent!" : "Correct!";
+        titleEl.style.color = totalSeconds < 4 ? "var(--accent-purple-base)" : "var(--primary-color-base)";
     } else {
         titleEl.textContent = "Incorrect";
         titleEl.style.color = "var(--primary-color-base)";
@@ -337,10 +334,9 @@ function showResults(isCorrect, isTimedOut, isNewBestTime){
 
     //Render Time
     const modalTimeText = document.getElementById("modal-time");
-    const timerElText = document.getElementById("timer").textContent
+    const timerElText = document.getElementById("timer").textContent;
 
     modalTimeText.textContent = timerElText;
-
 
     // Render Streak History
     const streakContainer = document.getElementById("modal-streak");

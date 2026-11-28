@@ -57,7 +57,7 @@
     <!-- Main -->
     <main>
         <!-- TOP NAVIGATION ROW -->
-        <section class="container section top-buttons">
+        <div class="container section top-buttons">
              <div class="row">
                 <div class="col-12 d-flex justify-content-between align-items-center mb-1">
                     <a href="index.html" class="btn btn-custom-secondary-light return-btn"> 
@@ -69,7 +69,7 @@
                 
                 </div>
             </div>
-        </section>
+        </div>
 
         <section id="start-screen" class="container section">
             <div class="row justify-content-center">
@@ -78,8 +78,8 @@
     
                     <!-- Title Section -->
                     <div class="mb-3">
-                    <span class="badge bg-primary-subtle text-deep-memory-blue fw-bold px-3 py-2 rounded-pill fs-7 mb-2">Reading Test</span>
-                    <h1 class="fw-bold text-dark mb-1">Recall Test</h1>
+                    <span class="badge bg-selection-color-light text-dark-blue fw-bold px-3 py-2 rounded-pill fs-7 mb-2">Reading Test</span>
+                    <h1 class="fw-bold text-dark-blue mb-1">Recall Test</h1>
                     <p class="text-muted small">Test your recall speed and build 3-star mastery.</p>
                     </div>
 
@@ -87,15 +87,15 @@
                     <div class="d-flex justify-content-center gap-2 mb-4">
                     <div class=" info-badge p-2 flex-fill">
                         <div class="text-muted extra-small">Cards</div>
-                        <div class="fw-bold fs-5 text-dark" id="deck-card-count">10</div>
+                        <div class="fw-bold fs-5 text-dark-blue" id="deck-card-count">10</div>
                     </div>
                     <div class=" info-badge p-2 flex-fill">
                         <div class="text-muted extra-small">Speed Target</div>
-                        <div class="fw-bold fs-5 text-dark">&lt; 4.0s</div>
+                        <div class="fw-bold fs-5 text-dark-blue">&lt; 4.0s</div>
                     </div>
                     <div class=" info-badge p-2 flex-fill ">
                         <div class="text-muted extra-small">Max Limit</div>
-                        <div class="fw-bold fs-5 text-dark">15s</div>
+                        <div class="fw-bold fs-5 text-dark-blue">15s</div>
                     </div>
                     </div>
 
@@ -109,11 +109,11 @@
                     <!-- Rule & Mastery Guide -->
                     <div id="rules" class="text-start p-3 my-4">
                         <h2 class="fw-bold text-dark-blue mb-2">Rules</h2>
-                        <ul class="mb-3 ps-3">
-                            <li class="mb-1">Select the correct translation from the 2x2 option grid.</li>
-                            <li class="mb-1"><strong>Instant Recall (&lt; 4s):</strong> Earns 3 speed points 🟢</li>
-                            <li class="mb-1"><strong>Functional Recall (4–7s):</strong> Earns 2 speed points 🟡</li>
-                            <li class="mb-1"><strong>Sluggish Recall (7–15s):</strong> Earns 1 speed point 🔴</li>
+                        <ul class=" text-dark-blue mb-3 ps-0">
+                            <li class="mb-1 rules-list-box">Select the correct translation from the 2x2 option grid.</li>
+                            <li class="mb-1 rules-list-box"><strong>Instant Recall (&lt; 4s):</strong> Earns 3 speed points 🟢</li>
+                            <li class="mb-1 rules-list-box"><strong>Functional Recall (4–7s):</strong> Earns 2 speed points 🟡</li>
+                            <li class="mb-1 rules-list-box"><strong>Sluggish Recall (7–15s):</strong> Earns 1 speed point 🔴</li>
                         </ul>
 
                         <!-- Star Ratings Guide -->
@@ -240,7 +240,7 @@
 
 
     <!-- Result Modal -->
-    <div class="modal fade" id="resultModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+    <div class="modal fade" id="resultModal" role="dialog" aria-modal="true" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-sm">
             <div class="modal-content text-center p-4">
                 <div class="modal-body p-2">
@@ -283,7 +283,7 @@
     </div>
 
     <!-- Round Completion Modal -->
-    <div class="modal fade" id="roundCompleteModal" tabindex="-1" aria-labelledby="roundCompleteModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal fade" id="roundCompleteModal" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="roundCompleteModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content text-center p-4">
                 <div class="modal-header border-0 flex-column align-items-center pb-0">
