@@ -103,8 +103,24 @@ h1{
     color: var(--accent-gold-base);
 }
 
+.bg-primary-color-base{
+    background-color: var(--primary-color-base);
+}
+
+.bg-secondary-color-base{
+    background-color: var(--secondary-color-base);
+}
+
+.bg-secondary-color-dark{
+    background-color: var(--secondary-color-dark);
+}
+
 .bg-secondary-color-light{
     background-color: var(--secondary-color-light);
+}
+
+.bg-selection-color-light{
+    background-color: var(--selection-color-light);
 }
 
 .memory-blue-button{
@@ -367,12 +383,35 @@ h1{
 
 
 /* Tool Bars */
+
+#library-tabs .nav-link {
+    background-color: var(--primary-color-base);
+    color: var(--neutral-color-white);
+    border-bottom: 3px solid transparent;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+#library-tabs .nav-link:hover {
+    background-color: var(--selection-color-light);
+    color: var(--neutral-color-dark);
+}
+
+/* Active tab — stays highlighted even after clicking elsewhere */
+#library-tabs .nav-link.active {
+    background-color: var(--primary-color-base); 
+    color: var(--selection-color-base);
+    font-weight: 700;
+}
+
 #selection-toolbar{
-    border: 1px solid var(--primary-color-base);
+    border: 1px solid var(--secondary-color-dark);
+    color: var(--neutral-color-white);
 }
 
 #filter-sort-bar{
-    border: 1px solid var(--primary-color-base);
+    border: 1px solid var(--secondary-color-dark);
+    color: var(--neutral-color-dark);
 }
 
 .toolbar{
@@ -392,6 +431,21 @@ h1{
 .form-check-input:checked {
     background-color: var(--primary-color-base);
     border-color: var(--primary-color-base);
+}
+
+#filter {
+    color: var(--neutral-color-dark);
+    font-weight: 600;
+    padding: 0.25rem 0.25rem; 
+    border-radius: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#filter:hover,
+#filter:focus-visible,
+#filter[aria-expanded="true"] {
+    background-color: var(--secondary-color-light); 
+    color: var(--primary-color-base);
 }
 
 /* Compact dropdown styling for sort toolbar control */
@@ -420,6 +474,7 @@ h1{
 #library-tab-content .flashcard {
     max-width: 300px;
     margin-inline: auto;
+    border-color: var(--secondary-color-dark);
 }
 
 #cards-container .flashcard:hover {
@@ -446,14 +501,20 @@ h1{
     color: var(--yellow);
 }
 
+.audio-play-btn{
+    color: var(--secondary-color-dark);
+}
+
 .card-tags{
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem;
+    border-top: 1px solid var(--secondary-color-base);
 }
 
 .card-tags span{
     color: var(--primary-color-base);
+    border: 1px solid var(--secondary-color-base);
 }
 
 
@@ -667,7 +728,7 @@ h1{
 #example-container .card{
     color: var(--neutral-color-dark);
     border-radius: 20px;
-    border: 1.5px solid var(--secondary-color-light); /* or --secondary-color-base to match the flashcard above */
+    border: 1.5px solid var(--secondary-color-light);
     border-radius: 20px;
     box-shadow: 0 6px 16px rgba(27, 55, 100, 0.12);
     overflow: hidden;
@@ -715,6 +776,14 @@ h1{
     border-radius: 50px;
     padding: 15px 45px 15px 45px;
     text-align: center;
+}
+
+.rules-list-box {
+    list-style: none;
+    background-color: var(--neutral-color-white);
+    border: 1px solid var(--secondary-color-base); /* #7BADFF */
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
 }
 
 .rating-tier-row {
@@ -847,6 +916,16 @@ h1{
     transform: translateY(-2px);
 }
 
+/* Ultra-narrow screens (< 375px, e.g. 320px)*/
+@media screen and (max-width: 374.98px) {
+    /* make sure Filter & Sort have breathing room  */
+    .sort-dropdown {
+        max-width: 115px;
+        font-size: 0.8125rem;
+    }
+
+}
+
 /* Extra small devices (575px and below) */
 @media screen and (max-width: 575.98px) {
     .rating-tier-row {
@@ -860,15 +939,44 @@ h1{
         padding: 0.25rem 0.5rem;
     }
 
-   /* #start-screen .card{
-        padding: 1rem;
-   } */
 }
 
 /* Medium devices ( 767px and below) */
 @media screen and (max-width: 767px) {
     #library-tab-content .flashcard {
         max-width: 320px;
+    }
+
+    /* Keep Selected counter right-aligned even when it wraps onto a second line */
+    #selection-toolbar .selected-count-display {
+        margin-left: auto;
+    }
+
+    /* Keep Filter (left) & Sort (right) on row 1, drop Results centered underneath */
+    #filter-sort-bar .row {
+        row-gap: 0.5rem;
+    }
+
+    #filter-sort-bar .row > div:nth-child(1) {
+        width: 35%;
+        order: 1;
+    }
+
+    #filter-sort-bar .row > div:nth-child(3) {
+        width: 65%;
+        order: 2;
+    }
+
+    #filter-sort-bar .row > div:nth-child(2) {
+        width: 100%;
+        order: 3;
+    }
+
+    /* Keep the Sort icon + label visible and on a single line */
+    #filter-sort-bar label[for="sort-select"] {
+        display: inline-flex !important;
+        align-items: center;
+        white-space: nowrap;
     }
 
 }

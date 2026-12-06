@@ -427,7 +427,7 @@ function renderFlashcards(cardsArray, containerId) {
             if (card.tags && card.tags.length > 0) {
                 card.tags.forEach(tag => {
                     const tagBadge = document.createElement("span");
-                    tagBadge.className = "badge border me-1";
+                    tagBadge.className = "badge me-1";
                     tagBadge.textContent = `#${tag}`;
                     tagsContainer.appendChild(tagBadge);
                 });

@@ -58,7 +58,7 @@
     <main id="library-page">
 
         <!-- LIBRARY PAGE HEADER -->
-        <header id="library-header" class="mb-4">
+        <header id="library-header" class="mb-4 bg">
         
             <!-- Section Title & Summary Stats -->
             <div id="library-overview-panel" class="p-3 container">
@@ -90,7 +90,7 @@
                     </div>
                     <div class="col-4">
                         <p>Weak Words: <span id="weak-words">0</span></p>
-                        <p>Unkown Words: <span id="unkown-words">0</span></p>
+                        <p>Unknown Words: <span id="unkown-words">0</span></p>
                     </div>
                  </div>
                 <div id="overview-actions" class="mt-3 d-flex justify-content-center align-items-center gap-4 gap-md-5 gap-lg-6 flex-wrap">
@@ -113,7 +113,7 @@
             <div id="library-tabs" class="pt-3">
                 <ul class="nav nav-tabs nav-fill fw-bold" id="myTab" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="all-cards-tab" data-bs-toggle="tab" data-bs-target="#all-cards-tab-pane" type="button" role="tab" aria-controls="all-cards-tab-pane" aria-selected="true">All Cards</button>
+                        <button class="nav-link active " id="all-cards-tab" data-bs-toggle="tab" data-bs-target="#all-cards-tab-pane" type="button" role="tab" aria-controls="all-cards-tab-pane" aria-selected="true">All Cards</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="decks-tab" data-bs-toggle="tab" data-bs-target="#decks-tab-pane" type="button" role="tab" aria-controls="decks-tab-pane" aria-selected="false">Decks</button>
@@ -122,12 +122,12 @@
             </div>
 
             <!-- Card Selection Toolbar -->
-            <div id="selection-toolbar" class=" toolbar border d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div id="selection-toolbar" class=" toolbar bg-primary-color-base border d-flex align-items-center justify-content-between flex-wrap gap-2">
                 <!-- Left: Batch Selection Control -->
                 <div class="d-flex align-items-center gap-2">
                     <!-- Icon Toggle Button -->
                     <button type="button" id="toolbar-select-toggle-btn" class="btn p-0 border-0" aria-label="Toggle batch selection">
-                        <i id="toolbar-icon-off" class="fa-regular fa-circle text-muted fs-4"></i>
+                        <i id="toolbar-icon-off" class="fa-regular fa-circle text-empty fs-4"></i>
                         <i id="toolbar-icon-on" class="fa-solid fa-circle-check text-cyan fs-4 d-none"></i>
                     </button>
 
@@ -144,18 +144,18 @@
 
                 <!-- Right: Live Selected Counter -->
                 <div class="selected-count-display">
-                    <span class="text-muted">Selected: </span>
-                    <strong id="selected-count-text" class="text-primary">0</strong> cards
+                    <span class="text-empty">Selected: </span>
+                    <strong id="selected-count-text" class="text-cyan">0</strong> cards
                 </div>
 
             </div>
 
             <!-- Filter & Sort Control Bar -->
-            <div id="filter-sort-bar" class=" toolbar mb-4">
+            <div id="filter-sort-bar" class=" toolbar bg-secondary-color-base">
                 <!-- Filter, Results Count ("20 Results"), Sort -->
                 <div class="row">
                     <div class="col-4">
-                        <button type="button" id="filter" class="btn p-0 border-0" data-bs-toggle="collapse" data-bs-target="#collapseFilters" aria-expanded="false" aria-controls="collapseFilters">
+                        <button type="button" id="filter" class="btn border-0" data-bs-toggle="collapse" data-bs-target="#collapseFilters" aria-expanded="false" aria-controls="collapseFilters">
                             <i class="fa-solid fa-sliders "></i> Filter
                         </button>
                     </div>
@@ -182,7 +182,7 @@
             </div>
 
             <!-- Collapsible Multi-Select Filter Panel -->
-            <div class="collapse mt-3 p-3 border rounded bg-secondary-color-light" id="collapseFilters">
+            <div class="collapse p-3 border rounded bg-secondary-color-light" id="collapseFilters">
                 <h3 class="h6 fw-bold mb-3">Filter By</h3>
 
                 <div id="ratings-filter" class="mb-3">
@@ -230,7 +230,7 @@
             </div>
 
             <!-- Card / Deck Grid -->
-            <div id="library-tab-content" class="tab-content mx-3 mb-5">
+            <div id="library-tab-content" class="tab-content mt-4 mx-3 mb-5">
 
                 <!-- TAB 1: ALL CARDS VIEW (Active by Default) -->
                 <div id="all-cards-tab-pane" class="tab-pane fade show active" role="tabpanel" aria-labelledby="all-cards-tab" tabindex="0">
@@ -518,7 +518,7 @@
 
                         <!-- Audio Playback Button -->
                         <button type="button" class="btn btn-sm btn-light rounded-circle audio-play-btn" aria-label="Play pronunciation audio">
-                            <i class="fa-solid fa-volume-high text-secondary"></i>
+                            <i class="fa-solid fa-volume-high"></i>
                         </button>
 
                         <!-- Mastery Rating Stars -->
@@ -537,10 +537,10 @@
                     </div>
 
                         <!-- Tags Row -->
-                    <div class="card-tags mt-3 pt-2 border-top">
-                        <span class="badge border">#noun</span>
-                        <span class="badge border">#topik1</span>
-                        <span class="badge border">#language</span>
+                    <div class="card-tags mt-3 pt-2">
+                        <span class="badge">#noun</span>
+                        <span class="badge">#topik1</span>
+                        <span class="badge">#language</span>
                     </div>
 
                 </div>
