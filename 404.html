@@ -83,6 +83,100 @@
         </div>
     </main>
 
+    <!-- Getting Started Modal -->
+    <div class="modal fade" id="gettingStartedModal" tabindex="-1" role="dialog" aria-labelledby="gettingStartedModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content text-dark-blue">
+                <div class="modal-header">
+                            <h1 class="modal-title fs-5 fw-bold" id="gettingStartedModalLabel">
+                                <i class="fa-solid fa-circle-info me-2 text-brand-k"></i> Getting Started
+                            </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+            
+                <div class="modal-body">
+                    <p class="small text-muted mb-3">
+                        Welcome to <strong>MemoriK</strong>, your active-recall workspace for building lasting Korean vocabulary. Follow these three steps to start learning:
+                    </p>
+
+                    <div class="mb-3">
+                        <h3 class="h6 fw-bold mb-1">
+                            <i class="fa-solid fa-layer-group me-2 text-deep-memory-blue"></i>1. Assemble Your Study Deck
+                        </h3>
+                        <p class="small mb-0">
+                            Filter your <strong>Library</strong> by star mastery tier (<strong>0★–3★</strong>) or topic hashtags, then check individual cards or use the quick-select presets (<strong>5, 10, 20, or All</strong>) to stage your active deck. You can also add custom vocabulary cards anytime.
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <h3 class="h6 fw-bold mb-1">
+                            <i class="fa-solid fa-clone me-2 text-deep-memory-blue"></i>2. Practice Active Recall in Study Mode
+                        </h3>
+                        <p class="small mb-0">
+                            Launch <strong>Study</strong> to review your selected cards without timer pressure. Attempt to recall the English meaning from the Hangul and phonetic guide before flipping the 3D card, listen to native Korean pronunciation, or generate AI example sentence breakdowns.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="h6 fw-bold mb-1">
+                            <i class="fa-solid fa-stopwatch me-2 text-deep-memory-blue"></i>3. Earn Mastery Stars in the Timed Quiz
+                        </h3>
+                        <p class="small mb-0">
+                            Ready to test your speed? Launch the <strong>Quiz</strong> to match Hangul prompts under a 15-second timer. Fast, accurate answers build your rolling 3-attempt streak and automatically upgrade cards up to <strong>3★ Memorised</strong>.
+                        </p>
+                    </div>
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-custom-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Study Tips Modal -->
+    <div class="modal fade" id="studyTipsModal" tabindex="-1" role="dialog" aria-labelledby="studyTipsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content text-dark-blue">
+                <div class="modal-header">
+                            <h1 class="modal-title fs-5 fw-bold" id="studyTipsModalLabel">
+                                <i class="fa-solid fa-circle-info me-2 text-brand-k"></i> Study Tips
+                            </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+            
+                <div class="modal-body">
+                    <p class="small text-muted mb-3">
+                        Get the most out of every study session with these evidence-based Korean retention strategies:
+                    </p>
+
+                    <ul class="list-unstyled mb-0 small">
+                        <li class="mb-3">
+                            <strong class="d-block mb-1"><i class="fa-solid fa-brain me-2 text-deep-memory-blue"></i>Pause Before You Flip</strong>
+                            Spend 2–3 seconds actively trying to recall the meaning, or saying the Korean word aloud, before clicking to flip the flashcard. Effortful retrieval strengthens memory pathways far more than passive rereading.
+                        </li>
+                        <li class="mb-3">
+                            <strong class="d-block mb-1"><i class="fa-solid fa-bolt me-2 text-deep-memory-blue"></i>Train Instant Recognition for 3★ Mastery</strong>
+                            In the <strong>Timed Quiz</strong>, answers under <strong>4 seconds</strong> earn the maximum 3 speed points. Aim for instant visual recognition of Hangul blocks rather than translating letter by letter.
+                        </li>
+                        <li class="mb-3">
+                            <strong class="d-block mb-1"><i class="fa-solid fa-bullseye me-2 text-deep-memory-blue"></i>Target 0★ and 1★ Cards in Small Batches</strong>
+                            Use the Library star filters to isolate <strong>Unknown (0★)</strong> and <strong>Weak (1★)</strong> words, then quick-select batches of <strong>5 to 10 cards</strong> for focused, high-frequency review rounds.
+                        </li>
+                        <li class="mb-0">
+                            <strong class="d-block mb-1"><i class="fa-solid fa-wand-magic-sparkles me-2 text-deep-memory-blue"></i>Learn Words in Context</strong>
+                            Click <strong>Get AI Context</strong> in Study Mode and replay the Korean sentence audio to hear how vocabulary behaves naturally with particles and verb endings.
+                        </li>
+                    </ul>
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-custom-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer id="footer" class=" mt-auto py-5 text-white">
         <div class="container">
@@ -112,8 +206,8 @@
                     <h3 class="h5 text-uppercase fs-6 fw-bold mb-3 text-cyan">Useful Links</h3>
                     <ul class="list-unstyled mb-0 footer-links">
                         <li class="mb-2"><a href="index.html">Library</a></li>
-                        <li class="mb-2"><a href="study.html">Study Mode</a></li>
-                        <li class="mb-2"><a href="quiz.html">Quizzes</a></li>
+                        <li class="mb-2"> <a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#gettingStartedModal">Getting Started</a></li>
+                        <li class="mb-2"><a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#studyTipsModal">Study Tips</a></li>
                     </ul>
                 </div>
 

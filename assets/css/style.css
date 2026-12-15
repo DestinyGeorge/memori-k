@@ -313,6 +313,15 @@ h1{
     pointer-events: none;
 }
 
+.modal:not(#quizResultModal):not(#quizCompleteModal) .modal-header,
+.modal:not(#quizResultModal):not(#quizCompleteModal) .modal-body,
+.modal:not(#quizResultModal):not(#quizCompleteModal) .modal-footer {
+    padding: 1.25rem 1.5rem;
+}
+
+.modal:not(#quizResultModal):not(#quizCompleteModal) .modal-content {
+    border-radius: 1rem;
+}
 
 /* Navbar */
 #navbar{
