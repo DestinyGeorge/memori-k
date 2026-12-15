@@ -574,6 +574,12 @@ function resetDecksView() {
  * Sets up Event Listeners for Flashcard Edit/Create Modal 
  */
 function setupCardModalEventListeners(){
+
+    // Preview Korean Audio Pronunciation from Input Field
+    document.getElementById("preview-modal-audio-btn")?.addEventListener("click", () => {
+        const koreanText = document.getElementById("edit-korean")?.value.trim();
+        playKoreanSpeech(koreanText);
+    });
     
     // Add Tag button click
     document.getElementById("add-tag-btn")?.addEventListener("click", () => {
