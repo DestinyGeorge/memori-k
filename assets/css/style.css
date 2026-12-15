@@ -927,6 +927,10 @@ h1{
         font-size: 0.8125rem;
     }
 
+    .audio-btn-label{
+        display: none;
+    }
+
 }
 
 /* Extra small devices (575px and below) */
