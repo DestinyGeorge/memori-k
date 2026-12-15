@@ -141,10 +141,12 @@ document.addEventListener('DOMContentLoaded', async () => {
  * and reloads the current browser tab to re-trigger initial deck fetching.
  */
 function resetAppData() {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(TAGS_STORAGE_KEY);
-    location.reload(); // Reloads page to re-trigger default-deck.json fetch
-    console.log("App Data Reset");
+    if (confirm("Are you sure you want to reset application data? This will restore the default flashcards, remove any custom cards, and reset all card ratings and streaks.")) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(TAGS_STORAGE_KEY);
+        location.reload(); // Reloads page to re-trigger default-deck.json fetch
+        console.log("App Data Reset");
+    }
 }
 
 // LIBRARY
