@@ -584,7 +584,7 @@ function setupCardModalEventListeners(){
     // Add Tag button click
     document.getElementById("add-tag-btn")?.addEventListener("click", () => {
         const input = document.getElementById("tagDataList");
-        const newTag = input.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+        const newTag = input.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
 
         if (newTag && !currentCardTags.includes(newTag)) {
             currentCardTags.push(newTag);
@@ -1041,7 +1041,7 @@ This will remove the tag from associated flashcards, but won't delete the cards 
  */
 function saveDeckForm() {
     const inputEl = document.getElementById("deck-name-input");
-    const newDeckName = inputEl.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+    const newDeckName = inputEl.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
 
     if (!newDeckName) return;
 
