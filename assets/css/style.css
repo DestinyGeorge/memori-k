@@ -1,11 +1,10 @@
 /* Google fonts import */
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+KR:wght@100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
 
 /* CSS Variables */
 :root {
     /* Fonts */
     --primary-font: "Inter", sans-serif;          /* Navigation, UI text, English definitions */
-    --korean-font: "Noto Sans KR", sans-serif;   /* Korean vocabulary & Hangul text */
     --brand-font: "Nunito", sans-serif;          /* Logo & branding identity */
 
     /* 60% Primary Color (Deep Ocean - Structural Foundation) */
@@ -52,11 +51,6 @@ h1{
 .section {
     padding-top: 2rem;
     padding-bottom: 2rem;
-}
-
-.korean-text{
-    font-family: var(--korean-font);
-    font-weight: 500;
 }
 
 .text-white{
