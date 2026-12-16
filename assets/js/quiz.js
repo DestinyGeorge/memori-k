@@ -75,8 +75,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /**
- * Loads selected flashcards from LocalStorage using saved IDs
- */
+* Initializes a quiz round by resetting the index, shuffling quizCards,
+* and transitioning from the start screen to the active quiz screen.
+*/
 function loadQuizSession() {
     currentIndex = 0;
     shuffleArray(quizCards);
@@ -93,12 +94,21 @@ function loadQuizSession() {
 
 }
 
+/**
+* Randomly shuffles an array in place.
+* @param {Array} arr - The array to shuffle.
+*/
 function shuffleArray(arr) {
   	arr.sort(function (a, b) {
     	return Math.random() - 0.5;
   	});
 }
 
+/**
+* Pads a single-digit number with a leading zero for timer formatting.
+* @param {number} val - The numeric value to pad.
+* @returns {string} Zero-padded two-character string.
+*/
 function pad(val) {
   var valString = val + "";
   if (valString.length < 2) {
@@ -108,6 +118,9 @@ function pad(val) {
   }
 }
 
+/**
+* Enables or disables click interaction on answer option cards based on isAnswered state.
+*/
 function optionClickToggle(){
     const options = document.querySelectorAll("#options-container .flashcard");
     for (let opt of options) {
@@ -119,6 +132,10 @@ function optionClickToggle(){
     }
 }
 
+/**
+* Starts the 15-second countdown timer for the current question and triggers
+* an automatic timeout check if time expires.
+*/
 function startTimer() {
     clearInterval(timerInterval); // Clear any existing timer before starting a new one
 
@@ -136,6 +153,10 @@ function startTimer() {
     }, 1000);
 }
 
+/**
+* Resets answer states, restarts the timer, and renders the current Korean prompt
+* along with four shuffled multiple-choice English options.
+*/
 function updateQuizScreen(){
 
     isAnswered = false;
@@ -186,6 +207,11 @@ function updateQuizScreen(){
 
 }
 
+/**
+* Evaluates the selected answer option (or timeout state), highlights correct/incorrect
+* feedback on the option cards, updates card stats, and displays the results modal.
+* @param {Event|null} [e=null] - The click event from the selected option card, or null on timeout.
+*/
 function checkAnswer(e = null){
     if (isAnswered) return; // Prevent Double Click
     clearInterval(timerInterval); // Stops the timer immediately on selection
@@ -219,7 +245,12 @@ function checkAnswer(e = null){
 }
 
 
-
+/**
+* Calculates recall speed points, updates the card's rolling 3-attempt streak history,
+* recalculates its star rating and personal best time, and saves changes to LocalStorage.
+* @param {boolean} isCorrect - Whether the user answered the question correctly.
+* @returns {boolean} True if a new personal best recall time was achieved, otherwise false.
+*/
 function calculateResults(isCorrect){
     let isNewBestTime = false;
     let score = 0;
@@ -277,6 +308,13 @@ function calculateResults(isCorrect){
     return isNewBestTime;
 }
 
+/**
+* Populates and displays the Question Result modal with outcome title, best-time badge,
+* updated mastery stars, elapsed time, and 3-attempt streak indicators.
+* @param {boolean} isCorrect - Whether the user's answer was correct.
+* @param {boolean} isTimedOut - Whether the question ended due to the 15-second timer expiring.
+* @param {boolean} isNewBestTime - Whether the user set a new fastest recall time for this card.
+*/
 function showResults(isCorrect, isTimedOut, isNewBestTime){
 
     // Update Heading Text & Color
@@ -373,6 +411,10 @@ function showResults(isCorrect, isTimedOut, isNewBestTime){
     
 }
 
+/**
+* Advances to the next question in the quiz or triggers the round completion modal
+* if all cards in the session have been answered.
+*/
 function nextQuestion(){
     currentIndex++;
     
@@ -384,6 +426,9 @@ function nextQuestion(){
     updateQuizScreen();
 }
 
+/**
+* Stops the active timer and returns the user from the quiz screen to the start screen.
+*/
 function ExitQuiz(){
     clearInterval(timerInterval); // Stop Timer 
     const startScreen = document.getElementById("start-screen");
@@ -393,6 +438,9 @@ function ExitQuiz(){
     startScreen.classList.remove("d-none");
 }
 
+/**
+* Displays the Round Complete Bootstrap modal when all questions in the deck are finished.
+*/
 function showRoundComplete(){
 
     const modalEl = document.getElementById("roundCompleteModal");
